@@ -1,0 +1,118 @@
+body{
+margin:0;
+font-family:Poppins;
+background:linear-gradient(135deg,#16a085,#27ae60);
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+padding:15px 40px;
+background:#0e6655;
+color:white;
+}
+
+.navbar a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+transition:.3s;
+}
+
+.navbar a:hover{
+color:yellow;
+}
+
+
+/* HERO */
+.hero{
+height:90vh;
+background:url("images/city.jpg") center/cover;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+text-shadow:2px 2px 6px black;
+animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+
+/* CARDS */
+.card, .cardbox{
+background:white;
+border-radius:15px;
+padding:25px;
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+transition:.3s;
+}
+
+.cardbox:hover{
+transform:translateY(-10px) scale(1.05);
+}
+
+.cards{
+display:flex;
+gap:20px;
+padding:40px;
+}
+
+
+/* BUTTON */
+button{
+background:#27ae60;
+color:white;
+border:none;
+padding:12px;
+cursor:pointer;
+border-radius:8px;
+}
+
+button:hover{
+background:#2ecc71;
+}
+
+
+/* MARQUEE */
+.marq{
+background:#0e6655;
+color:white;
+padding:10px;
+font-weight:bold;
+}
+
+
+/* FOOTER */
+footer{
+background:#0e6655;
+color:white;
+text-align:center;
+padding:15px;
+}
+
+body{
+  font-family: Arial;
+  background:#f2f2f2;
+  text-align:center;
+}
+
+form,input,button{
+  margin:8px;
+  padding:8px;
+}
+
+table{
+  margin:auto;
+  border-collapse:collapse;
+}
+
+td,th{
+  border:1px solid #ccc;
+  padding:8px;
+}

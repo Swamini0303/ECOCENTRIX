@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Worker Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Worker Dashboard</h2>
+
+<table id="tasks"></table>
+
+<a href="/logout">Logout</a>
+
+<script>
+
+fetch("/worker/tasks")
+.then(r=>r.json())
+.then(data=>{
+
+let t=`<tr>
+<th>ID</th>
+<th>Area</th>
+<th>Issue</th>
+<th>Status</th>
+</tr>`;
+
+data.forEach(c=>{
+
+t+=`
+<tr>
+<td>${c.id}</td>
+<td>${c.area}</td>
+<td>${c.issue}</td>
+<td>${c.status}</td>
+</tr>`;
+
+});
+
+tasks.innerHTML=t;
+
+});
+
+</script>
+
+</body>
+</html>

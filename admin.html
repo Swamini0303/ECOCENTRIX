@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<h3>Citizens</h3>
+<table id="citizens"></table>
+
+<h3>Workers</h3>
+<table id="workers"></table>
+
+<h3>Complaints</h3>
+<table id="complaints"></table>
+
+<a href="/logout">Logout</a>
+
+<script>
+
+let workersList = [];
+
+window.onload = function() {
+
+/* ================= CITIZENS ================= */
+
+fetch("/api/admin/citizens")
+.then(r=>r.json())
+.then(data=>{
+  let t="<tr><th>ID</th><th>Name</th><th>Phone</th></tr>";
+  data.forEach(c=>{
+    t+=`<tr>
+        <td>${c.id}</td>
+        <td>${c.name}</td>
+        <td>${c.phone}</td>
+    </tr>`;
+  });
+  citizens.innerHTML=t;
+});
+
+/* ================= WORKERS ================= */
+
+fetch("/api/admin/workers")
+.then(r=>r.json())
+.then(data=>{
+  workersList=data;
+
+  let t="<tr><th>ID</th><th>Name</th><th>Phone</th></tr>";
+  data.forEach(w=>{
+    t+=`<tr>
+        <td>${w.id}</td>
+        <td>${w.name}</td>
+        <td>${w.phone}</td>
+    </tr>`;
+  });
+  workers.innerHTML=t;
+});
+
+/* ================= COMPLAINTS ================= */
+
+loadComplaints();
+
+}
+
+function loadComplaints(){
+
+fetch("/api/admin/complaints")
+.then(r=>r.json())
+.then(data=>{
+
+let t=`<tr>
+<th>ID</th>
+<th>Area</th>
+<th>Issue</th>
+<th>Worker</th>
+<th>Status</th>
+<th>Action</th>
+</tr>`;
+
+data.forEach(c=>{
+
+let workerOptions=`<option value="">Select Worker</option>`;
+
+workersList.forEach(w=>{
+workerOptions+=`<option value="${w.id}">${w.name}</option>`;
+});
+
+let action="";
+
+if(c.status=="Pending")
+{
+action=`
+<select id="worker${c.id}">
+${workerOptions}
+</select>
+<button onclick="assignWorker(${c.id})">Approve</button>
+`;
+}
+else
+{
+action="Assigned";
+}
+
+t+=`
+<tr>
+<td>${c.id}</td>
+<td>${c.area}</td>
+<td>${c.issue}</td>
+<td>${c.worker || "Not Assigned"}</td>
+<td>${c.status}</td>
+<td>${action}</td>
+</tr>`;
+});
+
+complaints.innerHTML=t;
+
+});
+}
+
+/* ================= ASSIGN WORKER ================= */
+
+function assignWorker(id){
+
+let workerId=document.getElementById("worker"+id).value;
+
+if(workerId=="")
+{
+alert("Select worker first");
+return;
+}
+
+fetch("/api/admin/assign",{
+
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+complaint_id:id,
+worker_id:workerId
+
+})
+
+})
+.then(r=>r.text())
+.then(()=>{
+loadComplaints();
+});
+
+}
+
+</script>
+
+</body>
+</html>

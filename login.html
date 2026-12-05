@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login | EcoCentrix</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="card">
+<h2>Login</h2>
+
+<form action="/login" method="post">
+
+<select name="role" required>
+<option value="">Select Role</option>
+<option value="admin">Admin</option>
+<option value="citizen">Citizen</option>
+<option value="worker">Worker</option>
+</select>
+
+<input name="username" placeholder="Phone Number" required>
+<input type="password" name="password" placeholder="Password" required>
+
+<button>Login</button>
+
+</form>
+
+<hr>
+
+<p>New User?</p>
+<a href="citizen-register.html"><button>Register Citizen</button></a>
+<a href="worker-register.html"><button>Register Worker</button></a>
+
+</div>
+
+</body>
+</html>

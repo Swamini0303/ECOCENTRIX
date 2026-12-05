@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Worker Register</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+
+<h2>Worker Registration</h2>
+
+<form method="post" action="/worker-register">
+
+<input name="name" required placeholder="Worker Name">
+
+<input 
+name="phone" 
+required 
+placeholder="Phone Number"
+pattern="[6-9]{1}[0-9]{9}"
+title="Enter valid 10 digit phone number starting with 6-9"
+maxlength="10">
+
+<input name="workzone" required placeholder="Work Zone">
+
+<input type="password" name="password" required placeholder="Password">
+
+<button>Register Worker</button>
+
+</form>
+
+<a href="login.html">Login</a>
+
+</div>
+
+</body>
+</html>
